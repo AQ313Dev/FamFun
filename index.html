@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FamFun</title>
+<style>
+:root{--g:#128c5a;--bg:#f2f5f3;--c:#fff;--t:#1b2a22;--m:#6b7a72;--l:#dfe7e2}
+@media(prefers-color-scheme:dark){:root{--bg:#10171300;--bg:#111815;--c:#1b2420;--t:#e8f0ec;--m:#93a39a;--l:#2a362f}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,Arial,sans-serif;background:var(--bg);color:var(--t)}
+#app{max-width:640px;margin:auto;min-height:100vh;padding-bottom:64px}
+.card{background:var(--c);border-radius:12px;padding:12px;margin:10px;box-shadow:0 1px 3px #0001}
+input,textarea,select,button{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--l);background:var(--c);color:var(--t);width:100%;margin:4px 0}
+button{background:var(--g);color:#fff;border:0;cursor:pointer;width:auto;padding:9px 14px}
+button.o{background:none;color:var(--g);border:1px solid var(--g)}button.on{background:#0a5}
+.row{display:flex;gap:6px;align-items:center}.row input{margin:0}
+.av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:var(--l)}
+.ph{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--g)}
+.hd{display:flex;gap:8px;align-items:center}.hd small,small{color:var(--m);margin-left:auto}
+.pic{max-width:100%;border-radius:10px;margin-top:6px}p{white-space:pre-wrap;margin:8px 0}
+.sh{border-left:3px solid var(--g);padding-left:8px;margin:6px 0}.h{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:1px solid var(--l);max-width:640px;margin:auto}
+nav button{flex:1;background:none;color:var(--m);border-radius:0;padding:14px 0}nav button.a{color:var(--g);font-weight:700}
+top-h,header{display:flex;gap:8px;align-items:center;padding:12px;background:var(--g);color:#fff;font-weight:700}
+header button{background:#fff3;padding:6px 10px}
+ul.t{list-style:none;padding-left:18px;border-left:2px solid var(--l);margin:4px 0 4px 18px}ul.t.r{border:0;padding:0;margin:0}
+.nd{display:inline-flex;gap:8px;align-items:center;background:var(--c);padding:6px 10px;border-radius:20px;margin:4px 0;box-shadow:0 1px 2px #0002;cursor:pointer}
+.msgs{padding:10px;height:calc(100vh - 150px);overflow:auto}.b{max-width:80%;padding:7px 10px;border-radius:12px;margin:4px 0;background:var(--c);width:fit-content}
+.b.me{background:var(--g);color:#fff;margin-left:auto}.b small{display:block;margin:0;opacity:.7;font-size:11px}.b img{max-width:100%;border-radius:8px}
+.bar{position:fixed;bottom:0;left:0;right:0;max-width:640px;margin:auto;padding:8px;background:var(--c);display:flex;gap:6px}
+.md{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:9}.md>div{background:var(--c);padding:16px;border-radius:14px;width:90%;max-width:380px;max-height:85vh;overflow:auto;text-align:center}
+.err{color:#c0392b}.big{width:96px;height:96px}
+</style></head><body><div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient('https://rflfgkefatcyuidltyth.supabase.co','sb_publishable_vFR4XA2CILnxzTtvhe3Ytg__cTMJJmG');
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let me,P={},chat=null,seen=new Set(),C={};
+const mail=u=>u.toLowerCase()+'@famfun.app';
+const when=d=>new Date(d).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+async function U(p){const c=C[p];if(c&&c.t>Date.now())return c.u;const{data}=await sb.storage.from('media').createSignedUrl(p,3600);if(!data)return'';C[p]={u:data.signedUrl,t:Date.now()+3e6};return data.signedUrl}
+function hyd(){document.querySelectorAll('img[data-p]').forEach(i=>{const p=i.dataset.p;delete i.dataset.p;U(p).then(u=>i.src=u)})}
+const av=(p,c='')=>p&&p.photo_path?`<img class="av ${c}" data-p="${E(p.photo_path)}">`:`<div class="av ph ${c}">${E((p?.full_name||'?')[0])}</div>`;
+const im=(p,c='pic')=>p?`<img class="${c}" data-p="${E(p)}">`:'';
+function shrink(f,m=800){return new Promise(r=>{const i=new Image;i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(r,'image/webp',.8)};i.src=URL.createObjectURL(f)})}
+async function up(f,uid){const b=await shrink(f),p=`${uid}/${Date.now()}.${b.type.split('/')[1]}`;const{error}=await sb.storage.from('media').upload(p,b,{contentType:b.type});if(error)throw error;return p}
+function modal(h){const d=document.createElement('div');d.className='md';d.onclick=e=>e.target==d&&d.remove();d.innerHTML=`<div>${h}</div>`;document.body.append(d);hyd();return d}
+
+/* ---------- AUTH ---------- */
+function authView(mode,msg=''){
+ $('#app').innerHTML=`<header>🌳 FamFun – Hamara Khandan</header><div class=card>`+(mode=='login'?`
+ <h3>Login</h3><input id=u placeholder="Username"><input id=p type=password placeholder="Password">
+ <p class=err>${msg}</p><button onclick=login()>Login</button> <button class=o onclick="authView('signup')">Naya account</button>`:`
+ <h3>Sign up</h3><input id=fn placeholder="Poora naam"><input id=fa placeholder="Walid ka naam"><input id=mo placeholder="Walida ka naam">
+ <select id=g><option value="">Gender</option><option value=M>Mard</option><option value=F>Aurat</option></select>
+ <input id=ph type=tel placeholder="Contact number" oninput=auto()><input id=us placeholder="Username" oninput="this.d=1">
+ <input id=pw type=password placeholder="Password (kam az kam 8)"><label>Profile photo (optional)<input id=pf type=file accept="image/*"></label>
+ <small style="display:block;margin:6px 0">Note: admin chat history dekh sakta hai.</small>
+ <p id=er class=err></p><button onclick=signup()>Request bhejein</button> <button class=o onclick="authView('login')">Wapis</button>`)+`</div>`}
+function auto(){const u=$('#us');if(u.d)return;const n=$('#fn').value.replace(/[^a-z]/gi,'').toLowerCase(),d=$('#ph').value.replace(/\D/g,'');u.value=n+d.slice(-4)}
+async function login(){const{error}=await sb.auth.signInWithPassword({email:mail($('#u').value.trim()),password:$('#p').value});if(error)return authView('login','Username ya password ghalat hai.');enter()}
+async function signup(){const v=i=>$('#'+i).value.trim(),er=m=>$('#er').textContent=m;
+ if(!v('fn')||!v('ph')||!v('us')||v('pw').length<8)return er('Naam, number, username aur 8+ password zaroori hain.');
+ const{data,error}=await sb.auth.signUp({email:mail(v('us')),password:v('pw'),options:{data:{full_name:v('fn'),father_name:v('fa'),mother_name:v('mo'),gender:v('g'),phone:v('ph'),username:v('us')}}});
+ if(error||!data.session)return er(error?.message.includes('registered')?'Ye username pehle se hai, badal dein.':(error?.message||'Dobara koshish karein.'));
+ const f=$('#pf').files[0];if(f){try{const p=await up(f,data.user.id);await sb.from('profiles').update({photo_path:p}).eq('id',data.user.id)}catch(e){}}
+ await sb.auth.signOut();authView('login','');$('#app').insertAdjacentHTML('beforeend','<div class=card>✅ Aap ki request approval ke liye bhej di gayi hai. 24 ghante baad login karein.</div>')}
+async function enter(){const{data:{user}}=await sb.auth.getUser();const{data}=await sb.from('profiles').select('*');P={};(data||[]).forEach(p=>P[p.id]=p);me=P[user.id];
+ if(!me||!me.active){await sb.auth.signOut();return authView('login','Aap ki request abhi approval mein hai.')}
+ $('#app').innerHTML=`<header>🌳 FamFun<button style="margin-left:auto" onclick="show('prof')">${E(me.full_name.split(' ')[0])}</button></header><div id=m></div>
+ <nav>${[['feed','📰 Feed'],['tree','🌳 Tree'],['chats','💬 Chat'],['prof','👤 Profile']].map(x=>`<button id=n_${x[0]} onclick="show('${x[0]}')">${x[1]}</button>`).join('')}</nav>`;
+ show('feed');sb.channel('m').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},r=>incoming(r.new)).subscribe()}
+function show(t){chat=null;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('a',b.id=='n_'+t));$('nav').style.display='flex';({feed,tree,chats,prof})[t]()}
+async function logout(){await sb.auth.signOut();location.reload()}
+
+/* ---------- FEED ---------- */
+function feed(){$('#m').innerHTML=`<div class=card><textarea id=pt rows=2 placeholder="Kuch share karein..."></textarea><div class=row><label class="o" style="cursor:pointer">📷 Photo<input type=file id=pi accept="image/*" hidden></label><button style="margin-left:auto" onclick=post()>Post</button></div></div><div id=fl>Loading...</div>`;lf()}
+async function post(){const b=$('#pt').value.trim(),f=$('#pi').files[0];if(!b&&!f)return;const r={body:b||null};if(f)r.image_path=await up(f,me.id);await sb.from('posts').insert(r);feed()}
+async function lf(){const{data:ps}=await sb.from('posts').select('*,sh:posts!shared_post_id(*)').order('created_at',{ascending:false}).limit(30),ids=(ps||[]).map(p=>p.id);
+ const[{data:lk},{data:cm}]=await Promise.all([sb.from('likes').select('*').in('post_id',ids),sb.from('comments').select('*').in('post_id',ids).order('created_at')]);
+ $('#fl').innerHTML=(ps||[]).map(p=>{const a=P[p.author_id],l=lk.filter(x=>x.post_id==p.id),c=cm.filter(x=>x.post_id==p.id),mine=l.some(x=>x.user_id==me.id),s=p.sh;
+ return`<div class=card><div class=hd>${av(a)}<b>${E(a?.full_name)}</b><small>${when(p.created_at)}</small></div><p>${E(p.body)}</p>${im(p.image_path)}
+ ${s?`<div class=sh><b>${E(P[s.author_id]?.full_name)}</b><p>${E(s.body)}</p>${im(s.image_path)}</div>`:''}
+ <div class=row><button class="${mine?'on':'o'}" onclick="lk('${p.id}',${mine})">👍 ${l.length}</button><button class=o onclick="document.getElementById('c${p.id}').classList.toggle('h')">💬 ${c.length}</button><button class=o onclick="shr('${p.id}','${p.shared_post_id||''}')">↪ Share</button>${p.author_id==me.id?`<button class=o onclick="del('${p.id}')">🗑</button>`:''}</div>
+ <div id=c${p.id} class=h>${c.map(x=>`<p><b>${E(P[x.user_id]?.full_name)}:</b> ${E(x.body)}</p>`).join('')}<div class=row><input id=ci${p.id} placeholder="Comment..."><button onclick="cmt('${p.id}')">Send</button></div></div></div>`}).join('')||'<div class=card>Abhi koi post nahi.</div>';hyd()}
+async function lk(id,m){m?await sb.from('likes').delete().eq('post_id',id).eq('user_id',me.id):await sb.from('likes').insert({post_id:id});lf()}
+async function cmt(id){const v=$('#ci'+id).value.trim();if(v){await sb.from('comments').insert({post_id:id,body:v});lf()}}
+async function shr(id,orig){await sb.from('posts').insert({shared_post_id:orig||id});feed()}
+async function del(id){if(confirm('Post delete karein?')){await sb.from('posts').delete().eq('id',id);lf()}}
+
+/* ---------- TREE ---------- */
+const sp=p=>P[p.spouse_id]||Object.values(P).find(x=>x.spouse_id==p.id);
+function tree(){$('#m').innerHTML=`<div class=card><input id=q placeholder="🔍 Naam ya number se dhoondein" oninput=draw()></div><div class=card id=tr style="overflow:auto"></div>`;draw()}
+function nd(p){return`<span class=nd onclick="info('${p.id}')">${av(p)}<span>${E(p.full_name)}</span></span>`}
+function draw(){const q=$('#q').value.trim().toLowerCase(),A=Object.values(P);
+ if(q)return $('#tr').innerHTML=A.filter(p=>p.full_name.toLowerCase().includes(q)||p.phone.includes(q)).map(nd).join('<br>')||'Koi nahi mila';
+ const used=new Set();
+ const li=p=>{used.add(p.id);const s=sp(p),ids=[p.id,s?.id].filter(Boolean),k=A.filter(c=>!used.has(c.id)&&(ids.includes(c.father_id)||(!P[c.father_id]&&ids.includes(c.mother_id))));
+  return`<li>${nd(p)}${s?` ❤ ${nd(s)}`:''}${k.length?`<ul class=t>${k.map(li).join('')}</ul>`:''}</li>`};
+ const roots=A.filter(p=>!P[p.father_id]&&!P[p.mother_id]&&!(p.gender=='F'&&sp(p)&&sp(p).gender!='F'));
+ $('#tr').innerHTML=`<ul class="t r">${roots.map(li).join('')}</ul>`;hyd()}
+function info(id){const p=P[id],f=P[p.father_id],m=P[p.mother_id];modal(`${av(p,'big')}<h3>${E(p.full_name)}</h3><p>Walid: ${E(f?.full_name||p.father_name||'-')}<br>Walida: ${E(m?.full_name||p.mother_name||'-')}</p>
+ <p><a href="tel:${E(p.phone)}">📞 ${E(p.phone)}</a></p>${id!=me.id?`<button onclick="document.querySelector('.md').remove();openChat('u','${id}')">💬 Message</button>`:''}`)}
+
+/* ---------- CHAT ---------- */
+async function chats(){const{data:g}=await sb.from('groups').select('*').order('name');
+ $('#m').innerHTML=`<div class=card><div class=row><b>Groups</b><button style="margin-left:auto" onclick=newG()>➕ Naya group</button></div>${(g||[]).map(x=>`<div class=nd onclick="openChat('g','${x.id}','${E(x.name)}')">👥 ${E(x.name)}</div><br>`).join('')||'<small>Koi group nahi</small>'}</div>
+ <div class=card><b>Family</b><br>${Object.values(P).filter(p=>p.id!=me.id).map(p=>`<div class=nd onclick="openChat('u','${p.id}')">${av(p)}${E(p.full_name)}</div><br>`).join('')}</div>`;hyd()}
+function newG(){const d=modal(`<h3>Naya group</h3><input id=gn placeholder="Group ka naam">${Object.values(P).filter(p=>p.id!=me.id).map(p=>`<label style="display:block;text-align:left"><input type=checkbox style="width:auto" value="${p.id}"> ${E(p.full_name)}</label>`).join('')}<button onclick=mkG()>Banayein</button>`)}
+async function mkG(){const n=$('#gn').value.trim();if(!n)return;const{data:g}=await sb.from('groups').insert({name:n}).select().single(),ids=[...document.querySelectorAll('.md input[type=checkbox]:checked')].map(x=>x.value);
+ if(ids.length)await sb.from('group_members').insert(ids.map(u=>({group_id:g.id,user_id:u})));document.querySelector('.md').remove();openChat('g',g.id,n)}
+async function openChat(t,id,name){chat={t,id};seen=new Set();const p=P[id];$('nav').style.display='none';
+ $('#m').innerHTML=`<header><button onclick="show('chats')">←</button>${t=='u'?av(p)+E(p.full_name):'👥 '+E(name||'Group')}</header><div class=msgs id=ms></div>
+ <div class=bar><label class=o style="padding:9px;cursor:pointer">📷<input type=file id=ci accept="image/*" hidden onchange="send(true)"></label><input id=mt placeholder="Message..." onkeydown="event.key=='Enter'&&send()"><button onclick=send()>➤</button></div>`;
+ let q=sb.from('messages').select('*').order('created_at').limit(300);
+ q=t=='g'?q.eq('group_id',id):q.or(`and(sender_id.eq.${me.id},receiver_id.eq.${id}),and(sender_id.eq.${id},receiver_id.eq.${me.id})`);
+ const{data}=await q;(data||[]).forEach(addM);hyd()}
+function addM(m){if(seen.has(m.id))return;seen.add(m.id);const ms=$('#ms');if(!ms)return;const mine=m.sender_id==me.id;
+ ms.insertAdjacentHTML('beforeend',`<div class="b ${mine?'me':''}">${chat.t=='g'&&!mine?`<small>${E(P[m.sender_id]?.full_name)}</small>`:''}${im(m.image_path,'')}${m.body?E(m.body):''}<small>${when(m.created_at)}</small></div>`);ms.scrollTop=ms.scrollHeight;hyd()}
+async function send(isImg){const r={};if(chat.t=='g')r.group_id=chat.id;else r.receiver_id=chat.id;
+ if(isImg){const f=$('#ci').files[0];if(!f)return;r.image_path=await up(f,me.id)}else{r.body=$('#mt').value.trim();if(!r.body)return;$('#mt').value=''}
+ const{data}=await sb.from('messages').insert(r).select().single();if(data)addM(data)}
+function incoming(m){if(m.sender_id==me.id)return;const ok=chat&&(chat.t=='g'?m.group_id==chat.id:!m.group_id&&m.sender_id==chat.id);
+ if(ok)return addM(m);const d=document.createElement('div');d.className='card';d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9';d.textContent='💬 '+(P[m.sender_id]?.full_name||'')+': '+(m.body||'📷');document.body.append(d);setTimeout(()=>d.remove(),3500)}
+
+/* ---------- PROFILE ---------- */
+function prof(){const o=(sel)=>'<option value="">-- chunein --</option>'+Object.values(P).filter(p=>p.id!=me.id).map(p=>`<option value=${p.id} ${p.id==sel?'selected':''}>${E(p.full_name)}</option>`).join('');
+ $('#m').innerHTML=`<div class=card style="text-align:center">${av(me,'big')}<h3>${E(me.full_name)}</h3><small style="margin:0">@${E(me.username)} · ${E(me.phone)}</small><br><label class=o style="cursor:pointer;display:inline-block;padding:8px">📷 Photo badlein<input type=file hidden accept="image/*" onchange="setPic(this.files[0])"></label></div>
+ <div class=card><b>Family links</b><br>Walid<select id=fi>${o(me.father_id)}</select>Walida<select id=mi>${o(me.mother_id)}</select>Biwi/Shohar<select id=si>${o(me.spouse_id)}</select><button onclick=saveL()>Save</button></div>
+ <div class=card><button class=o onclick=logout()>Logout</button>${me.role=='admin'?'<p><small style="margin:0">Admin: approval Supabase Table Editor → profiles → active tick</small></p>':''}</div>`;hyd()}
+async function setPic(f){if(!f)return;const p=await up(f,me.id);await sb.from('profiles').update({photo_path:p}).eq('id',me.id);me.photo_path=p;P[me.id]=me;prof()}
+async function saveL(){const v=i=>$('#'+i).value||null,r={father_id:v('fi'),mother_id:v('mi'),spouse_id:v('si')};await sb.from('profiles').update(r).eq('id',me.id);Object.assign(me,r);alert('Save ho gaya ✅')}
+
+sb.auth.getSession().then(({data:{session}})=>session?enter():authView('login'));
+</script></body></html>
