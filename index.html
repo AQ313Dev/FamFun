@@ -133,14 +133,15 @@ function build(){A=Object.values(P);N={};FM={};S={};const byN={};A.forEach(p=>{N
  A.forEach(p=>FM[p.id]={f:par(p,'father_id','father_name','M'),m:par(p,'mother_id','mother_name','F')});
  const link=(a,b)=>{if(a&&b&&a!=b){S[a]??=b;S[b]??=a}};
  A.forEach(p=>{link(FM[p.id].f,FM[p.id].m);if(P[p.spouse_id])link(p.id,p.spouse_id)})}
+const hasPar=id=>{const f=FM[id];return !!(f&&(f.f||f.m))};
 const kidsOf=id=>{const ids=[id,S[id]].filter(Boolean);return A.filter(c=>ids.includes(FM[c.id].f||FM[c.id].m))};
 function tree(){$('#m').innerHTML=`<div class=card><input id=q placeholder="🔍 ${t('Search by name, number or username')}" oninput=draw()></div><div class=card id=tr></div>`;draw()}
 const nd=p=>`<span class=nd style="border:2px ${p.virtual?'dashed':'solid'} ${p.gender=='F'?'#e91e8c':p.gender=='M'?'#1e88e5':'var(--l)'}" onclick="info('${p.id}')">${av(p)}<span>${E(p.full_name)}</span></span>`;
 function draw(){build();const q=$('#q').value.trim().toLowerCase(),L=Object.values(N);
  if(q)return $('#tr').innerHTML=L.filter(p=>p.full_name.toLowerCase().includes(q)||(p.phone||'').includes(q)||(p.username||'').includes(q)).map(p=>`<div class=row>${nd(p)}<small>${p.virtual?'':`<a href="${wa(p)}" target=_blank>💬</a> <a href="tel:${E(p.phone)}">📞</a>`}</small></div>`).join('')||t('No one found');
- const used=new Set(),fam=p=>{used.add(p.id);const s=N[S[p.id]];if(s)used.add(s.id);const k=kidsOf(p.id).filter(c=>!used.has(c.id)),h=`<span class=couple>${nd(p)}${s?`<span>❤️</span>${nd(s)}`:''}</span>`;
+ const used=new Set(),fam=p=>{used.add(p.id);const s=N[S[p.id]];if(s&&!hasPar(s.id))used.add(s.id);const k=kidsOf(p.id).filter(c=>!used.has(c.id)),h=`<span class=couple>${nd(p)}${s?`<span>❤️</span>${nd(s)}`:''}</span>`;
   return k.length?`<details open class=fam><summary>${h}<small>👶 ${k.length}</small></summary><div class=kids>${k.map(c=>used.has(c.id)?'':fam(c)).join('')}</div></details>`:`<div class="fam leaf">${h}</div>`};
- const roots=L.filter(p=>{const f=FM[p.id]||{};return !f.f&&!f.m&&!(p.gender=='F'&&S[p.id]&&N[S[p.id]].gender!='F')});
+ const roots=L.filter(p=>{const f=FM[p.id]||{};return !f.f&&!f.m&&!(p.gender=='F'&&S[p.id]&&N[S[p.id]].gender!='F')&&!(S[p.id]&&hasPar(S[p.id]))});
  $('#tr').innerHTML=roots.map(p=>used.has(p.id)?'':fam(p)).join('');hyd()}
 function info(id){build();const p=N[id];if(!p)return;document.querySelector('.md')?.remove();const f=FM[id]||{},ch=kidsOf(id),s=N[S[id]],pr=[f.f,f.m].filter(Boolean);
  modal(`${av(p,'big')}<h3>${E(p.full_name)}</h3>${p.virtual?`<small style="margin:0">${t('Not registered yet')}</small>`:`<p>${E(p.phone)}</p>`}
