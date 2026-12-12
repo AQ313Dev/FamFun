@@ -19,10 +19,10 @@ button.o{background:none;color:var(--g);border:1px solid var(--g)}button.on{back
 .sh{border-left:3px solid var(--g);padding-left:8px;margin:6px 0}.h{display:none}
 .mn{color:var(--g);font-weight:600;cursor:pointer}.lkr{cursor:pointer;display:block;margin:4px 0;color:var(--m)}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:1px solid var(--l);max-width:700px;margin:auto}
-nav button{flex:1;background:none;color:var(--m);border-radius:0;padding:14px 0}nav button.a{color:var(--g);font-weight:700;border-top:3px solid var(--g)}
+nav button{position:relative;flex:1;background:none;color:var(--m);border-radius:0;padding:14px 0}nav button.a{color:var(--g);font-weight:700;border-top:3px solid var(--g)}
 header{display:flex;gap:6px;align-items:center;padding:10px 12px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;font-weight:700;position:sticky;top:0;z-index:5}
 header button{background:#fff3;padding:6px 9px;position:relative}header b{margin-right:auto}
-#bc{position:absolute;top:-5px;right:-5px;background:#e74c3c;border-radius:10px;font-size:11px;padding:1px 5px;font-style:normal}
+#bc,.bc{position:absolute;top:-5px;right:-5px;background:#e74c3c;color:#fff;border-radius:10px;font-size:11px;padding:1px 5px;font-style:normal}nav .bc{top:6px;right:18%}.cnt{background:#e74c3c;color:#fff;border-radius:10px;font-size:11px;padding:1px 7px}.un{background:#128c5a33;font-weight:700}
 .nd{display:inline-flex;gap:8px;align-items:center;background:var(--c);padding:6px 10px;border-radius:24px;margin:4px 0;box-shadow:0 1px 3px #0003;cursor:pointer}
 .fam{margin:8px 0;border:1px solid var(--l);border-radius:16px;background:var(--bg)}
 .fam>summary,.fam.leaf{display:flex;align-items:center;gap:8px;padding:8px 10px;list-style:none;cursor:pointer}
@@ -32,13 +32,13 @@ header button{background:#fff3;padding:6px 9px;position:relative}header b{margin
 .b.me{background:var(--g);color:#fff;margin-left:auto}.b small{display:block;margin:0;opacity:.7;font-size:11px}.b img{max-width:100%;border-radius:8px}
 .bar{position:fixed;bottom:0;left:0;right:0;max-width:700px;margin:auto;padding:8px;background:var(--c);display:flex;gap:6px}
 .md{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:9}.md>div{background:var(--c);padding:16px;border-radius:16px;width:92%;max-width:400px;max-height:85vh;overflow:auto;text-align:center}
-.err{color:#c0392b}.big{width:96px;height:96px}.md .nd{display:flex}
+.err{color:#c0392b}.big{width:96px;height:96px;margin:0 auto 6px}.md .nd{display:flex}
 </style></head><body><div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const sb=supabase.createClient('https://rflfgkefatcyuidltyth.supabase.co','sb_publishable_vFR4XA2CILnxzTtvhe3Ytg__cTMJJmG');
 const ADMIN_WA=''; // admin ka WhatsApp number, jaise '923001234567' (khali = button nahi dikhega)
-const D={'Change password':'Password badlein','New password (min 8 characters)':'Naya password (kam az kam 8)','Password changed ✅':'Password badal gaya ✅','New Feed':'Naya Feed','Family Tree':'Khandani Shajra','Create account':'Naya account','Forgot password?':'Password bhool gaye?','Full name':'Poora naam','Father':'Walid','Mother':'Walida','Select father':'Walid chunein','Select mother':'Walida chunein','Not listed? Type name':'List mein nahi? Naam likhein','Male':'Mard','Female':'Aurat','Password (min 8 characters)':'Password (kam az kam 8)','Profile photo (optional)':'Profile photo (optional)','Note: the admin can view chat history.':'Note: admin chat history dekh sakta hai.','Send request':'Request bhejein','Back':'Wapis','Wrong username or password.':'Username ya password ghalat hai.','Name, number, username and an 8+ character password are required.':'Naam, number, username aur 8+ password zaroori hain.','Username is taken, change it.':'Ye username pehle se hai, badal dein.','Please try again.':'Dobara koshish karein.','✅ Your request has been sent for approval. Please log in after 24 hours.':'✅ Aap ki request approval ke liye bhej di gayi hai. 24 ghante baad login karein.','Your request is still awaiting approval.':'Aap ki request abhi approval mein hai.','Ask the admin to reset your password.':'Password reset ke liye admin se rabta karein.','Message admin on WhatsApp':'Admin ko WhatsApp karein',"What's on your mind?":'Kuch share karein...','Comment...':'Comment likhein...','No posts yet.':'Abhi koi post nahi.','Delete this post?':'Post delete karein?','Search by name, number or username':'Naam, number ya username se dhoondein','No one found':'Koi nahi mila','Father: ':'Walid: ','Mother: ':'Walida: ','New group':'Naya group','No groups yet':'Koi group nahi','Group name':'Group ka naam','Create':'Banayein','Change photo':'Photo badlein','Spouse':'Biwi/Shohar','-- select --':'-- chunein --','Saved ✅':'Save ho gaya ✅','Admin: approve members in Supabase Table Editor → profiles → active':'Admin: approval Supabase Table Editor → profiles → active tick','This image cannot be used. Please choose a normal photo (JPG/PNG).':'Ye image istemal nahi ho sakti. Aam photo (JPG/PNG) chunein.','Nothing yet':'Abhi kuch nahi','liked your post':'ne aap ki post like ki','commented on your post':'ne aap ki post par comment kiya','mentioned you':'ne aap ko mention kiya','shared your post':'ne aap ki post share ki','and':'aur','others':'aur','Liked by':'Like karne walay','Contact number':'Contact number','Our Family':'Hamara Khandan'};
+const D={'Not registered yet':'Abhi register nahi','Parents':'Walidain','Children':'Bache','name if not registered':'agar register nahi to naam','Message ringtone':'Message ki ring','Off':'Band','Soft':'Halki','Fast':'Tez','Loud':'Zordaar','Melody':'Dhun','Bell':'Ghanti','Change password':'Password badlein','New password (min 8 characters)':'Naya password (kam az kam 8)','Password changed ✅':'Password badal gaya ✅','New Feed':'Naya Feed','Family Tree':'Khandani Shajra','Create account':'Naya account','Forgot password?':'Password bhool gaye?','Full name':'Poora naam','Father':'Walid','Mother':'Walida','Select father':'Walid chunein','Select mother':'Walida chunein','Not listed? Type name':'List mein nahi? Naam likhein','Male':'Mard','Female':'Aurat','Password (min 8 characters)':'Password (kam az kam 8)','Profile photo (optional)':'Profile photo (optional)','Note: the admin can view chat history.':'Note: admin chat history dekh sakta hai.','Send request':'Request bhejein','Back':'Wapis','Wrong username or password.':'Username ya password ghalat hai.','Name, number, username and an 8+ character password are required.':'Naam, number, username aur 8+ password zaroori hain.','Username is taken, change it.':'Ye username pehle se hai, badal dein.','Please try again.':'Dobara koshish karein.','✅ Your request has been sent for approval. Please log in after 24 hours.':'✅ Aap ki request approval ke liye bhej di gayi hai. 24 ghante baad login karein.','Your request is still awaiting approval.':'Aap ki request abhi approval mein hai.','Ask the admin to reset your password.':'Password reset ke liye admin se rabta karein.','Message admin on WhatsApp':'Admin ko WhatsApp karein',"What's on your mind?":'Kuch share karein...','Comment...':'Comment likhein...','No posts yet.':'Abhi koi post nahi.','Delete this post?':'Post delete karein?','Search by name, number or username':'Naam, number ya username se dhoondein','No one found':'Koi nahi mila','Father: ':'Walid: ','Mother: ':'Walida: ','New group':'Naya group','No groups yet':'Koi group nahi','Group name':'Group ka naam','Create':'Banayein','Change photo':'Photo badlein','Spouse':'Biwi/Shohar','-- select --':'-- chunein --','Saved ✅':'Save ho gaya ✅','Admin: approve members in Supabase Table Editor → profiles → active':'Admin: approval Supabase Table Editor → profiles → active tick','This image cannot be used. Please choose a normal photo (JPG/PNG).':'Ye image istemal nahi ho sakti. Aam photo (JPG/PNG) chunein.','Nothing yet':'Abhi kuch nahi','liked your post':'ne aap ki post like ki','commented on your post':'ne aap ki post par comment kiya','mentioned you':'ne aap ko mention kiya','shared your post':'ne aap ki post share ki','and':'aur','others':'aur','Liked by':'Like karne walay','Contact number':'Contact number','Our Family':'Hamara Khandan'};
 let lang=localStorage.lang||'en',th=localStorage.th||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),cur='feed',mode='login';
 const t=k=>lang=='ur'&&D[k]||k;
 document.documentElement.dataset.theme=th;
@@ -61,15 +61,15 @@ function setLang(){lang=lang=='ur'?'en':'ur';localStorage.lang=lang;render()}
 function render(){me?(shell(),show(chat?'chats':cur)):authView(mode)}
 
 /* ---------- AUTH ---------- */
-async function authView(md,msg=''){mode=md;let ppl=[];
- if(md=='signup'){const r=await sb.rpc('signup_people');ppl=r.data||[]}
+async function authView(md,msg=''){mode=md;let ppl=[],pn=[];
+ if(md=='signup'){const[r,r2]=await Promise.all([sb.rpc('signup_people'),sb.rpc('signup_parent_names')]);ppl=r.data||[];pn=r2.data||[]}
  const op=(f)=>`<option value="">${t(f)}</option>`+ppl.filter(p=>f=='Select father'?p.gender!='F':p.gender!='M').map(p=>`<option value=${p.id}>${E(p.full_name)}</option>`).join('');
  $('#app').innerHTML=`<header><b>🌳 FamFun – ${t('Our Family')}</b>${tgl()}</header><div class=card>`+(md=='login'?`
  <h3>Login</h3><input id=u placeholder="Username"><input id=p type=password placeholder="Password">
  <p class=err>${msg}</p><button onclick=login()>Login</button> <button class=o onclick="authView('signup')">${t('Create account')}</button><br><br><a class=mn onclick=forgot()>${t('Forgot password?')}</a>`:`
  <h3>Sign up</h3><input id=fn placeholder="${t('Full name')}">
- <select id=fs>${op('Select father')}</select><input id=fa placeholder="${t('Not listed? Type name')} (${t('Father')})">
- <select id=ms>${op('Select mother')}</select><input id=mo placeholder="${t('Not listed? Type name')} (${t('Mother')})">
+ <select id=fs>${op('Select father')}</select><datalist id=pn>${pn.map(x=>`<option value="${E(x.name)}">`).join('')}</datalist><input id=fa list=pn placeholder="${t('Not listed? Type name')} (${t('Father')})">
+ <select id=ms>${op('Select mother')}</select><input id=mo list=pn placeholder="${t('Not listed? Type name')} (${t('Mother')})">
  <select id=g><option value="">Gender</option><option value=M>${t('Male')}</option><option value=F>${t('Female')}</option></select>
  <input id=ph type=tel placeholder="${t('Contact number')}" oninput=auto()><input id=us placeholder="Username" oninput="this.d=1">
  <input id=pw type=password placeholder="${t('Password (min 8 characters)')}"><label>${t('Profile photo (optional)')}<input id=pf type=file accept="image/*"></label>
@@ -87,10 +87,10 @@ async function signup(){const v=i=>$('#'+i).value.trim(),er=m=>$('#er').textCont
  await sb.auth.signOut();await authView('login');$('#app').insertAdjacentHTML('beforeend',`<div class=card>${t('✅ Your request has been sent for approval. Please log in after 24 hours.')}</div>`)}
 async function enter(){const{data:{user}}=await sb.auth.getUser();const{data}=await sb.from('profiles').select('*');P={};(data||[]).forEach(p=>P[p.id]=p);me=P[user.id];
  if(!me||!me.active){await sb.auth.signOut();me=null;return authView('login',t('Your request is still awaiting approval.'))}
- shell();show('feed');nCount();
+ shell();show('feed');nCount();unread();
  sb.channel('m').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},r=>incoming(r.new)).on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications'},r=>{if(r.new.user_id==me.id){nCount();toast('🔔 '+(P[r.new.actor_id]?.full_name||'')+' '+t(TX[r.new.type]))}}).subscribe()}
 function shell(){$('#app').innerHTML=`<header><b>🌳 FamFun</b><button onclick=notifs()>🔔<i id=bc style="display:none"></i></button>${tgl()}<button onclick="show('prof')">${E(me.full_name.split(' ')[0])}</button></header><div id=m></div>
- <nav>${[['feed','📰 '+t('New Feed')],['tree','🌳 '+t('Family Tree')],['chats','💬 Chat'],['prof','👤 Profile']].map(x=>`<button id=n_${x[0]} onclick="show('${x[0]}')">${x[1]}</button>`).join('')}</nav>`;nCount()}
+ <nav>${[['feed','📰 '+t('New Feed')],['tree','🌳 '+t('Family Tree')],['chats','💬 Chat'],['prof','👤 Profile']].map(x=>`<button id=n_${x[0]} onclick="show('${x[0]}')">${x[1]}${x[0]=='chats'?'<i id=cb class=bc style="display:none"></i>':''}</button>`).join('')}</nav>`;nCount();cbadge()}
 function show(x){chat=null;cur=x;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('a',b.id=='n_'+x));$('nav').style.display='flex';({feed,tree,chats,prof})[x]()}
 async function logout(){await sb.auth.signOut();location.reload()}
 
@@ -125,26 +125,44 @@ async function shr(id,orig){await sb.from('posts').insert({shared_post_id:orig||
 async function del(id){if(confirm(t('Delete this post?'))){await sb.from('posts').delete().eq('id',id);lf()}}
 
 /* ---------- FAMILY TREE ---------- */
-const sp=p=>P[p.spouse_id]||Object.values(P).find(x=>x.spouse_id==p.id);
+const nn=s=>(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+let N={},FM={},S={},A=[];
+function build(){A=Object.values(P);N={};FM={};S={};const byN={};A.forEach(p=>{N[p.id]=p;(byN[nn(p.full_name)]??=[]).push(p)});
+ const V=(nm,g)=>{const k='v:'+[...nn(nm)].map(c=>c.charCodeAt(0).toString(36)).join('');(N[k]??={id:k,full_name:nm.trim(),gender:g,virtual:1,phone:''});return k};
+ const par=(p,i,n,g)=>{if(P[p[i]])return p[i];const nm=p[n];if(!nn(nm))return null;const m=byN[nn(nm)];return m&&m.length==1&&m[0].id!=p.id?m[0].id:V(nm,g)};
+ A.forEach(p=>FM[p.id]={f:par(p,'father_id','father_name','M'),m:par(p,'mother_id','mother_name','F')});
+ const link=(a,b)=>{if(a&&b&&a!=b){S[a]??=b;S[b]??=a}};
+ A.forEach(p=>{link(FM[p.id].f,FM[p.id].m);if(P[p.spouse_id])link(p.id,p.spouse_id)})}
+const kidsOf=id=>{const ids=[id,S[id]].filter(Boolean);return A.filter(c=>ids.includes(FM[c.id].f||FM[c.id].m))};
 function tree(){$('#m').innerHTML=`<div class=card><input id=q placeholder="🔍 ${t('Search by name, number or username')}" oninput=draw()></div><div class=card id=tr></div>`;draw()}
-const nd=p=>`<span class=nd style="border:2px solid ${p.gender=='F'?'#e91e8c':p.gender=='M'?'#1e88e5':'var(--l)'}" onclick="info('${p.id}')">${av(p)}<span>${E(p.full_name)}</span></span>`;
-function draw(){const q=$('#q').value.trim().toLowerCase(),A=Object.values(P);
- if(q)return $('#tr').innerHTML=A.filter(p=>p.full_name.toLowerCase().includes(q)||p.phone.includes(q)||p.username.includes(q)).map(p=>`<div class=row>${nd(p)}<small><a href="${wa(p)}" target=_blank>💬</a> <a href="tel:${E(p.phone)}">📞</a></small></div>`).join('')||t('No one found');
- const used=new Set(),fam=p=>{used.add(p.id);const s=sp(p);if(s)used.add(s.id);const ids=[p.id,s?.id].filter(Boolean),k=A.filter(c=>!used.has(c.id)&&(ids.includes(c.father_id)||(!P[c.father_id]&&ids.includes(c.mother_id)))),h=`<span class=couple>${nd(p)}${s?`<span>❤️</span>${nd(s)}`:''}</span>`;
-  return k.length?`<details open class=fam><summary>${h}<small>👶 ${k.length}</small></summary><div class=kids>${k.map(fam).join('')}</div></details>`:`<div class="fam leaf">${h}</div>`};
- const roots=A.filter(p=>!P[p.father_id]&&!P[p.mother_id]&&!(p.gender=='F'&&sp(p)&&sp(p).gender!='F'));
- $('#tr').innerHTML=roots.map(fam).join('');hyd()}
-function info(id){const p=P[id];if(!p)return;const f=P[p.father_id],m=P[p.mother_id];modal(`${av(p,'big')}<h3>${E(p.full_name)}</h3><p>${t('Father: ')}${E(f?.full_name||p.father_name||'-')}<br>${t('Mother: ')}${E(m?.full_name||p.mother_name||'-')}</p>
- <p>${E(p.phone)}</p><div class=row style="justify-content:center"><a href="tel:${E(p.phone)}"><button class=o>📞 Call</button></a><a href="${wa(p)}" target=_blank><button>💬 WhatsApp</button></a>${id!=me.id?`<button class=o onclick="document.querySelector('.md').remove();openChat('u','${id}')">✉️</button>`:''}</div>`)}
+const nd=p=>`<span class=nd style="border:2px ${p.virtual?'dashed':'solid'} ${p.gender=='F'?'#e91e8c':p.gender=='M'?'#1e88e5':'var(--l)'}" onclick="info('${p.id}')">${av(p)}<span>${E(p.full_name)}</span></span>`;
+function draw(){build();const q=$('#q').value.trim().toLowerCase(),L=Object.values(N);
+ if(q)return $('#tr').innerHTML=L.filter(p=>p.full_name.toLowerCase().includes(q)||(p.phone||'').includes(q)||(p.username||'').includes(q)).map(p=>`<div class=row>${nd(p)}<small>${p.virtual?'':`<a href="${wa(p)}" target=_blank>💬</a> <a href="tel:${E(p.phone)}">📞</a>`}</small></div>`).join('')||t('No one found');
+ const used=new Set(),fam=p=>{used.add(p.id);const s=N[S[p.id]];if(s)used.add(s.id);const k=kidsOf(p.id).filter(c=>!used.has(c.id)),h=`<span class=couple>${nd(p)}${s?`<span>❤️</span>${nd(s)}`:''}</span>`;
+  return k.length?`<details open class=fam><summary>${h}<small>👶 ${k.length}</small></summary><div class=kids>${k.map(c=>used.has(c.id)?'':fam(c)).join('')}</div></details>`:`<div class="fam leaf">${h}</div>`};
+ const roots=L.filter(p=>{const f=FM[p.id]||{};return !f.f&&!f.m&&!(p.gender=='F'&&S[p.id]&&N[S[p.id]].gender!='F')});
+ $('#tr').innerHTML=roots.map(p=>used.has(p.id)?'':fam(p)).join('');hyd()}
+function info(id){build();const p=N[id];if(!p)return;document.querySelector('.md')?.remove();const f=FM[id]||{},ch=kidsOf(id),s=N[S[id]],pr=[f.f,f.m].filter(Boolean);
+ modal(`${av(p,'big')}<h3>${E(p.full_name)}</h3>${p.virtual?`<small style="margin:0">${t('Not registered yet')}</small>`:`<p>${E(p.phone)}</p>`}
+ <p><b>${t('Parents')}</b><br>${pr.length?pr.map(x=>nd(N[x])).join(' '):'-'}</p>${s?`<p><b>${t('Spouse')}</b><br>${nd(s)}</p>`:''}${ch.length?`<p><b>${t('Children')}</b><br>${ch.map(nd).join(' ')}</p>`:''}
+ ${p.virtual?'':`<div class=row style="justify-content:center"><a href="tel:${E(p.phone)}"><button class=o>📞 Call</button></a><a href="${wa(p)}" target=_blank><button>💬 WhatsApp</button></a>${id!=me.id?`<button class=o onclick="document.querySelector('.md').remove();openChat('u','${id}')">✉️</button>`:''}</div>`}`)}
 
 /* ---------- CHAT ---------- */
+let LR={},UN={},AC;
+const LRK=()=>'lr_'+me.id,saveLR=()=>localStorage[LRK()]=JSON.stringify(LR),ck=(tp,id)=>tp+':'+id;
+function cbadge(){const n=Object.values(UN).reduce((a,b)=>a+b,0),b=$('#cb');if(b){b.textContent=n||'';b.style.display=n?'':'none'}}
+async function unread(){LR=JSON.parse(localStorage[LRK()]||'{}');if(!LR._i){LR._i=Date.now();saveLR()}
+ const{data}=await sb.from('messages').select('sender_id,group_id,created_at').neq('sender_id',me.id).order('created_at',{ascending:false}).limit(500);UN={};
+ (data||[]).forEach(m=>{const k=m.group_id?'g:'+m.group_id:'u:'+m.sender_id;if(Date.parse(m.created_at)>(LR[k]||LR._i))UN[k]=(UN[k]||0)+1});cbadge()}
+function ring(n=localStorage.rt||'1'){if(n=='0')return;try{AC??=new AudioContext();const Q={1:[[523,.2,'sine',.15],[659,.3,'sine',.15]],2:[[880,.08,'square',.08],[0,.05],[880,.08,'square',.08],[0,.05],[880,.08,'square',.08]],3:[[784,.15,'sawtooth',.3],[988,.15,'sawtooth',.3],[784,.15,'sawtooth',.3],[988,.15,'sawtooth',.3],[784,.3,'sawtooth',.3]],4:[[523,.15,'triangle',.2],[659,.15,'triangle',.2],[784,.15,'triangle',.2],[1047,.3,'triangle',.2]],5:[[1318,.9,'sine',.25]]}[n];let x=AC.currentTime;Q.forEach(([f,d,ty,g])=>{if(f){const o=AC.createOscillator(),G=AC.createGain();o.type=ty;o.frequency.value=f;G.gain.setValueAtTime(g,x);G.gain.exponentialRampToValueAtTime(.001,x+d);o.connect(G).connect(AC.destination);o.start(x);o.stop(x+d)}x+=d})}catch(e){}}
+const cnt=k=>UN[k]?`<span class=cnt>${UN[k]}</span>`:'';
 async function chats(){const{data:g}=await sb.from('groups').select('*').order('name');
- $('#m').innerHTML=`<div class=card><div class=row><b>Groups</b><button style="margin-left:auto" onclick=newG()>➕ ${t('New group')}</button></div>${(g||[]).map(x=>`<div class=nd onclick="openChat('g','${x.id}','${E(x.name)}')">👥 ${E(x.name)}</div><br>`).join('')||`<small>${t('No groups yet')}</small>`}</div>
- <div class=card><b>Family</b><br>${Object.values(P).filter(p=>p.id!=me.id).map(p=>`<div class=nd onclick="openChat('u','${p.id}')">${av(p)}${E(p.full_name)}</div><br>`).join('')}</div>`;hyd()}
+ $('#m').innerHTML=`<div class=card><div class=row><b>Groups</b><button style="margin-left:auto" onclick=newG()>➕ ${t('New group')}</button></div>${(g||[]).map(x=>`<div class="nd ${UN['g:'+x.id]?'un':''}" onclick="openChat('g','${x.id}','${E(x.name)}')">👥 ${E(x.name)} ${cnt('g:'+x.id)}</div><br>`).join('')||`<small>${t('No groups yet')}</small>`}</div>
+ <div class=card><b>Family</b><br>${Object.values(P).filter(p=>p.id!=me.id).sort((a,b)=>(UN['u:'+b.id]||0)-(UN['u:'+a.id]||0)).map(p=>`<div class="nd ${UN['u:'+p.id]?'un':''}" onclick="openChat('u','${p.id}')">${av(p)}${E(p.full_name)} ${cnt('u:'+p.id)}</div><br>`).join('')}</div>`;hyd()}
 function newG(){modal(`<h3>${t('New group')}</h3><input id=gn placeholder="${t('Group name')}">${Object.values(P).filter(p=>p.id!=me.id).map(p=>`<label style="display:block;text-align:left"><input type=checkbox style="width:auto" value="${p.id}"> ${E(p.full_name)}</label>`).join('')}<button onclick=mkG()>${t('Create')}</button>`)}
 async function mkG(){const n=$('#gn').value.trim();if(!n)return;const{data:g}=await sb.from('groups').insert({name:n}).select().single(),ids=[...document.querySelectorAll('.md input[type=checkbox]:checked')].map(x=>x.value);
  if(ids.length)await sb.from('group_members').insert(ids.map(u=>({group_id:g.id,user_id:u})));document.querySelector('.md').remove();openChat('g',g.id,n)}
-async function openChat(tp,id,name){chat={t:tp,id};seen=new Set();const p=P[id];$('nav').style.display='none';
+async function openChat(tp,id,name){chat={t:tp,id};seen=new Set();const p=P[id],k=ck(tp,id);LR[k]=Date.now();delete UN[k];saveLR();cbadge();$('nav').style.display='none';
  $('#m').innerHTML=`<header><button onclick="show('chats')">←</button>${tp=='u'?av(p)+E(p.full_name):'👥 '+E(name||'Group')}</header><div class=msgs id=ms></div>
  <div class=bar><label class=o style="padding:9px;cursor:pointer">📷<input type=file id=ci accept="image/*" hidden onchange="send(true)"></label><input id=mt placeholder="Message..." onkeydown="event.key=='Enter'&&send()"><button onclick=send()>➤</button></div>`;
  let q=sb.from('messages').select('*').order('created_at').limit(300);
@@ -155,18 +173,22 @@ function addM(m){if(seen.has(m.id))return;seen.add(m.id);const ms=$('#ms');if(!m
 async function send(isImg){const r={};if(chat.t=='g')r.group_id=chat.id;else r.receiver_id=chat.id;
  if(isImg){const f=$('#ci').files[0];if(!f)return;r.image_path=await up(f,me.id)}else{r.body=$('#mt').value.trim();if(!r.body)return;$('#mt').value=''}
  const{data}=await sb.from('messages').insert(r).select().single();if(data)addM(data)}
-function incoming(m){if(m.sender_id==me.id)return;const ok=chat&&(chat.t=='g'?m.group_id==chat.id:!m.group_id&&m.sender_id==chat.id);
- if(ok)return addM(m);toast('💬 '+(P[m.sender_id]?.full_name||'')+': '+(m.body||'📷'))}
+function incoming(m){if(m.sender_id==me.id)return;const k=m.group_id?'g:'+m.group_id:'u:'+m.sender_id;
+ if(chat&&ck(chat.t,chat.id)==k){LR[k]=Date.now();saveLR();return addM(m)}
+ UN[k]=(UN[k]||0)+1;cbadge();ring();toast('💬 '+(P[m.sender_id]?.full_name||'')+': '+(m.body||'📷'));if(cur=='chats'&&!chat)chats()}
 
 /* ---------- PROFILE ---------- */
-function prof(){const o=sel=>`<option value="">${t('-- select --')}</option>`+Object.values(P).filter(p=>p.id!=me.id).map(p=>`<option value=${p.id} ${p.id==sel?'selected':''}>${E(p.full_name)}</option>`).join('');
+function prof(){const o=sel=>`<option value="">${t('-- select --')}</option>`+Object.values(P).filter(p=>p.id!=me.id).map(p=>`<option value=${p.id} ${p.id==sel?'selected':''}>${E(p.full_name)}</option>`).join(''),nm=(i,v,l)=>`<input id=${i} value="${E(v||'')}" placeholder="${t(l)} (${t('name if not registered')})">`;
  $('#m').innerHTML=`<div class=card style="text-align:center">${av(me,'big')}<h3>${E(me.full_name)}</h3><small style="margin:0">@${E(me.username)} · ${E(me.phone)}</small><br><label class=o style="cursor:pointer;display:inline-block;padding:8px;margin-top:8px">📷 ${t('Change photo')}<input type=file hidden accept="image/*" onchange="setPic(this.files[0])"></label></div>
- <div class=card><b>Family links</b><br>${t('Father')}<select id=fi>${o(me.father_id)}</select>${t('Mother')}<select id=mi>${o(me.mother_id)}</select>${t('Spouse')}<select id=si>${o(me.spouse_id)}</select><button onclick=saveL()>Save</button></div>
+ <div class=card><b>Family links</b><br>${t('Father')}<select id=fi>${o(me.father_id)}</select>${nm('fnm',me.father_name,'Father')}${t('Mother')}<select id=mi>${o(me.mother_id)}</select>${nm('mnm',me.mother_name,'Mother')}${t('Spouse')}<select id=si>${o(me.spouse_id)}</select><button onclick=saveL()>Save</button></div>
+ <div class=card><b>🔔 ${t('Message ringtone')}</b><select id=rt onchange="localStorage.rt=this.value;ring()">${[['0','Off'],['1','Soft'],['2','Fast'],['3','Loud'],['4','Melody'],['5','Bell']].map(([v,n])=>`<option value=${v} ${(localStorage.rt||'1')==v?'selected':''}>${t(n)}</option>`).join('')}</select></div>
  <div class=card><b>🔑 ${t('Change password')}</b><input id=np type=password placeholder="${t('New password (min 8 characters)')}"><button onclick=chPw()>Save</button></div>
  <div class=card><button class=o onclick=logout()>Logout</button>${me.role=='admin'?`<p><small style="margin:0">${t('Admin: approve members in Supabase Table Editor → profiles → active')}</small></p>`:''}</div>`;hyd()}
 async function setPic(f){if(!f)return;const p=await up(f,me.id,300);await sb.from('profiles').update({photo_path:p}).eq('id',me.id);me.photo_path=p;P[me.id]=me;prof()}
-async function saveL(){const v=i=>$('#'+i).value||null,r={father_id:v('fi'),mother_id:v('mi'),spouse_id:v('si')};await sb.from('profiles').update(r).eq('id',me.id);Object.assign(me,r);alert(t('Saved ✅'))}
-
+async function saveL(){const v=i=>$('#'+i).value||null,r={father_id:v('fi'),mother_id:v('mi'),spouse_id:v('si'),father_name:(v('fnm')||'').trim()||null,mother_name:(v('mnm')||'').trim()||null};
+ if(r.father_id)r.father_name=P[r.father_id].full_name;if(r.mother_id)r.mother_name=P[r.mother_id].full_name;
+ const{error}=await sb.from('profiles').update(r).eq('id',me.id);if(error)return alert(error.message);Object.assign(me,r);alert(t('Saved ✅'));prof()}
 async function chPw(){const v=$('#np').value;if(v.length<8)return alert(t('New password (min 8 characters)'));const{error}=await sb.auth.updateUser({password:v});alert(error?error.message:t('Password changed ✅'));$('#np').value=''}
+
 sb.auth.getSession().then(({data:{session}})=>session?enter():authView('login'));
 </script></body></html>
