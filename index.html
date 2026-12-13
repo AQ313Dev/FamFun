@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FamFun</title>
 <style>
-:root{--g:#128c5a;--g2:#0b6b8a;--bg:#eef2f0;--c:#fff;--t:#1b2a22;--m:#6b7a72;--l:#dfe7e2}
-[data-theme=dark]{--bg:#0f1512;--c:#1a2420;--t:#e8f0ec;--m:#93a39a;--l:#2a362f}
+:root{--g:#128c5a;--g2:#0b6b8a;--bg:#eef2f0;--c:#fff;--t:#1b2a22;--m:#6b7a72;--l:#dfe7e2;--ln:#8fa89a}
+[data-theme=dark]{--ln:#5b7466;--bg:#0f1512;--c:#1a2420;--t:#e8f0ec;--m:#93a39a;--l:#2a362f}
 *{box-sizing:border-box}body{margin:0;font:15px system-ui,Arial,sans-serif;background:var(--bg);color:var(--t)}
 #app{max-width:700px;margin:auto;min-height:100vh;padding-bottom:64px}
 .card{background:var(--c);border-radius:14px;padding:12px;margin:10px;box-shadow:0 1px 4px #0002}
@@ -28,6 +28,16 @@ header button{background:#fff3;padding:6px 9px;position:relative}header b{margin
 .fam>summary,.fam.leaf{display:flex;align-items:center;gap:8px;padding:8px 10px;list-style:none;cursor:pointer}
 .fam.leaf{cursor:default}.couple{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .kids{padding:0 10px 8px 14px;margin-left:16px;border-left:3px solid var(--g)}
+.tf{width:max-content;min-width:100%;padding:6px 0 14px}.tf ul{display:flex;justify-content:center;position:relative;padding:20px 0 0;margin:0;list-style:none}.tf ul.tr{padding-top:0;border-bottom:1px dashed var(--l);margin-bottom:14px}
+.tf li{position:relative;padding:20px 6px 0;text-align:center;list-style:none}.tf ul.tr>li{padding-top:0}
+.tf li::before,.tf li::after{content:'';position:absolute;top:0;right:50%;width:50%;height:20px;border-top:2px solid var(--ln)}.tf li::after{right:auto;left:50%;border-left:2px solid var(--ln)}
+.tf ul.tr>li::before,.tf ul.tr>li::after{display:none}.tf li:only-child::before,.tf li:only-child::after{display:none}.tf li:only-child{padding-top:20px}
+.tf li:first-child::before,.tf li:last-child::after{border:0 none}.tf li:last-child::before{border-right:2px solid var(--ln);border-radius:0 8px 0 0}.tf li:first-child::after{border-radius:8px 0 0 0}
+.tf ul ul::before{content:'';position:absolute;top:0;left:50%;border-left:2px solid var(--ln);height:20px}
+.unit{display:inline-flex;align-items:center;gap:4px}.hrt{color:#e74c3c;font-size:14px}
+.pc{width:104px;padding:8px 4px;background:var(--c);border:2px solid var(--l);border-radius:14px;cursor:pointer;box-shadow:0 2px 6px #0002;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pc .av{width:58px;height:58px}.pc b{font-size:12px;line-height:1.2;word-break:break-word}.pc small{margin:0;font-size:10px}
+.pc.gm{border-color:#1e88e5}.pc.gf{border-color:#e91e8c}.pc.vr{border-style:dashed;opacity:.8}.pc.me{box-shadow:0 0 0 3px var(--g)}
 .msgs{padding:10px;height:calc(100vh - 140px);overflow:auto}.b{max-width:80%;padding:7px 10px;border-radius:14px;margin:4px 0;background:var(--c);width:fit-content}
 .b.me{background:var(--g);color:#fff;margin-left:auto}.b small{display:block;margin:0;opacity:.7;font-size:11px}.b img{max-width:100%;border-radius:8px}
 .bar{position:fixed;bottom:0;left:0;right:0;max-width:700px;margin:auto;padding:8px;background:var(--c);display:flex;gap:6px}
@@ -135,14 +145,17 @@ function build(){A=Object.values(P);N={};FM={};S={};const byN={};A.forEach(p=>{N
  A.forEach(p=>{link(FM[p.id].f,FM[p.id].m);if(P[p.spouse_id])link(p.id,p.spouse_id)})}
 const hasPar=id=>{const f=FM[id];return !!(f&&(f.f||f.m))};
 const kidsOf=id=>{const ids=[id,S[id]].filter(Boolean);return A.filter(c=>ids.includes(FM[c.id].f||FM[c.id].m))};
-function tree(){$('#m').innerHTML=`<div class=card><input id=q placeholder="🔍 ${t('Search by name, number or username')}" oninput=draw()></div><div class=card id=tr></div>`;draw()}
+let Z=+localStorage.z||(innerWidth<600?.8:1);
+function zm(d){Z=Math.min(1.4,Math.max(.4,Z+d));localStorage.z=Z;draw()}
+function tree(){$('#m').innerHTML=`<div class=card><input id=q placeholder="🔍 ${t('Search by name, number or username')}" oninput=draw()><div class=row><button class=o onclick="zm(-.1)">➖</button><button class=o onclick="zm(.1)">➕</button><small style="margin-left:auto">🔵 ${t('Male')} · 🩷 ${t('Female')} · ┄ ${t('Not registered yet')}</small></div></div><div class=card id=tr style="overflow:auto"></div>`;draw()}
 const nd=p=>`<span class=nd style="border:2px ${p.virtual?'dashed':'solid'} ${p.gender=='F'?'#e91e8c':p.gender=='M'?'#1e88e5':'var(--l)'}" onclick="info('${p.id}')">${av(p)}<span>${E(p.full_name)}</span></span>`;
 function draw(){build();const q=$('#q').value.trim().toLowerCase(),L=Object.values(N);
  if(q)return $('#tr').innerHTML=L.filter(p=>p.full_name.toLowerCase().includes(q)||(p.phone||'').includes(q)||(p.username||'').includes(q)).map(p=>`<div class=row>${nd(p)}<small>${p.virtual?'':`<a href="${wa(p)}" target=_blank>💬</a> <a href="tel:${E(p.phone)}">📞</a>`}</small></div>`).join('')||t('No one found');
- const used=new Set(),fam=p=>{used.add(p.id);const s=N[S[p.id]];if(s&&!hasPar(s.id))used.add(s.id);const k=kidsOf(p.id).filter(c=>!used.has(c.id)),h=`<span class=couple>${nd(p)}${s?`<span>❤️</span>${nd(s)}`:''}</span>`;
-  return k.length?`<details open class=fam><summary>${h}<small>👶 ${k.length}</small></summary><div class=kids>${k.map(c=>used.has(c.id)?'':fam(c)).join('')}</div></details>`:`<div class="fam leaf">${h}</div>`};
+ const used=new Set(),card=p=>`<div class="pc ${p.virtual?'vr':''} ${p.gender=='F'?'gf':p.gender=='M'?'gm':''} ${p.id==me.id?'me':''}" onclick="info('${p.id}')">${av(p)}<b>${E(p.full_name)}</b>${p.virtual?`<small>${t('Not registered yet')}</small>`:''}</div>`,
+ fam=p=>{used.add(p.id);const s=N[S[p.id]];if(s&&!hasPar(s.id))used.add(s.id);const k=kidsOf(p.id).filter(c=>!used.has(c.id)).map(c=>used.has(c.id)?'':fam(c)).filter(Boolean);
+  return`<li><div class=unit>${card(p)}${s?`<span class=hrt>❤</span>${card(s)}`:''}</div>${k.length?`<ul>${k.join('')}</ul>`:''}</li>`};
  const roots=L.filter(p=>{const f=FM[p.id]||{};return !f.f&&!f.m&&!(p.gender=='F'&&S[p.id]&&N[S[p.id]].gender!='F')&&!(S[p.id]&&hasPar(S[p.id]))});
- $('#tr').innerHTML=roots.map(p=>used.has(p.id)?'':fam(p)).join('');hyd()}
+ $('#tr').innerHTML=`<div class=tf style="zoom:${Z}">${roots.map(p=>used.has(p.id)?'':`<ul class=tr>${fam(p)}</ul>`).join('')}</div>`;hyd()}
 function info(id){build();const p=N[id];if(!p)return;document.querySelector('.md')?.remove();const f=FM[id]||{},ch=kidsOf(id),s=N[S[id]],pr=[f.f,f.m].filter(Boolean);
  modal(`${av(p,'big')}<h3>${E(p.full_name)}</h3>${p.virtual?`<small style="margin:0">${t('Not registered yet')}</small>`:`<p>${E(p.phone)}</p>`}
  <p><b>${t('Parents')}</b><br>${pr.length?pr.map(x=>nd(N[x])).join(' '):'-'}</p>${s?`<p><b>${t('Spouse')}</b><br>${nd(s)}</p>`:''}${ch.length?`<p><b>${t('Children')}</b><br>${ch.map(nd).join(' ')}</p>`:''}
